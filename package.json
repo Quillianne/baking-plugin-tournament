@@ -1,0 +1,27 @@
+{
+  "name": "baking-plugin-tournament",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Series of Rocket League matches for BakingCore",
+  "license": "GPL-3.0-or-later",
+  "author": "Quillianne",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "check": "tsc",
+    "test": "npm run build && node --test --test-force-exit \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@bakingcore/sdk": "^0.1.0"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
