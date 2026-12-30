@@ -8,36 +8,12 @@
     <script type="module" src="panel.js"></script>
   </head>
   <body>
-    <header>
-      <div>
-        <h1 id="event"></h1>
-        <p id="stage" class="soft"></p>
-      </div>
-      <div id="screen" hidden>
-        <div id="modes" class="switch" role="group" data-label="screen">
-          <button data-mode="auto" data-text="auto"></button>
-          <button data-mode="waiting" data-text="waiting"></button>
-          <button data-mode="paused" data-text="paused"></button>
-          <button data-mode="match" data-text="match"></button>
-        </div>
-        <p id="shown" class="soft small" role="status"></p>
-      </div>
-    </header>
-
-    <section id="empty" class="card" hidden>
-      <h2 data-text="emptyTitle"></h2>
-      <p class="soft" data-text="emptyText"></p>
-      <div><button class="main" data-new data-text="prepare"></button></div>
-    </section>
-
-    <main id="content" hidden>
-      <section class="card" id="board">
-        <div class="team" id="team-0">
-          <span class="logo"></span>
-          <div class="who">
-            <h2></h2>
-            <p class="soft small"></p>
-          </div>
+    <aside id="board" hidden>
+      <section class="team" id="team-0">
+        <span class="logo"></span>
+        <div class="who">
+          <h2 class="tall"></h2>
+          <p class="small"></p>
         </div>
         <div class="wins" id="wins-0">
           <strong></strong>
@@ -46,11 +22,18 @@
             <button data-step="1" data-team="0">+1</button>
           </div>
         </div>
-        <div id="format">
-          <select id="first-to" data-label="format"></select>
-          <div id="pips" aria-hidden="true"></div>
-          <p id="status" class="soft small" role="status"></p>
-          <button id="begin" class="main" data-text="begin" hidden></button>
+      </section>
+      <section id="format">
+        <select id="first-to" data-label="format"></select>
+        <div id="pips" aria-hidden="true"></div>
+        <p id="status" class="small" role="status"></p>
+        <button id="begin" class="main" data-text="begin" hidden></button>
+      </section>
+      <section class="team" id="team-1">
+        <span class="logo"></span>
+        <div class="who">
+          <h2 class="tall"></h2>
+          <p class="small"></p>
         </div>
         <div class="wins" id="wins-1">
           <strong></strong>
@@ -59,18 +42,33 @@
             <button data-step="1" data-team="1">+1</button>
           </div>
         </div>
-        <div class="team" id="team-1">
-          <span class="logo"></span>
-          <div class="who">
-            <h2></h2>
-            <p class="soft small"></p>
+      </section>
+    </aside>
+
+    <main>
+      <header class="head">
+        <h1 id="event"></h1>
+        <p id="stage" class="soft"></p>
+        <div id="screen" class="row" hidden>
+          <p id="shown" class="soft small" role="status"></p>
+          <div id="modes" class="switch" role="group" data-label="screen">
+            <button data-mode="auto" data-text="auto"></button>
+            <button data-mode="waiting" data-text="waiting"></button>
+            <button data-mode="paused" data-text="paused"></button>
+            <button data-mode="match" data-text="match"></button>
           </div>
         </div>
+      </header>
+
+      <section id="empty" class="card" hidden>
+        <h2 data-text="emptyTitle"></h2>
+        <p class="soft" data-text="emptyText"></p>
+        <div><button class="main" data-new data-text="prepare"></button></div>
       </section>
 
-      <div id="questions" aria-live="polite"></div>
+      <div id="content" hidden>
+        <div id="questions" aria-live="polite"></div>
 
-      <div class="columns">
         <section class="card">
           <div class="row">
             <h2 data-text="matches"></h2>
@@ -110,7 +108,7 @@
 
     <dialog id="setup" aria-labelledby="setup-title">
       <form id="form" method="dialog">
-        <h2 id="setup-title"></h2>
+        <h2 id="setup-title" class="tall"></h2>
         <div class="pair">
           <label><span data-text="event"></span><input name="event" maxlength="100" /></label>
           <label><span data-text="stage"></span><input name="stage" maxlength="100" /></label>
