@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Tournament</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="panel.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1 id="event"></h1>
+        <p id="stage" class="soft"></p>
+      </div>
+      <div id="screen" hidden>
+        <div id="modes" class="switch" role="group" data-label="screen">
+          <button data-mode="auto" data-text="auto"></button>
+          <button data-mode="waiting" data-text="waiting"></button>
+          <button data-mode="paused" data-text="paused"></button>
+          <button data-mode="match" data-text="match"></button>
+        </div>
+        <p id="shown" class="soft small" role="status"></p>
+      </div>
+    </header>
+
+    <section id="empty" class="card" hidden>
+      <h2 data-text="emptyTitle"></h2>
+      <p class="soft" data-text="emptyText"></p>
+      <div><button class="main" data-new data-text="prepare"></button></div>
+    </section>
+
+    <main id="content" hidden>
+      <section class="card" id="board">
+        <div class="team" id="team-0">
+          <span class="logo"></span>
+          <div class="who">
+            <h2></h2>
+            <p class="soft small"></p>
+          </div>
+        </div>
+        <div class="wins" id="wins-0">
+          <strong></strong>
+          <div>
+            <button data-step="-1" data-team="0">−1</button>
+            <button data-step="1" data-team="0">+1</button>
+          </div>
+        </div>
+        <div id="format">
+          <select id="first-to" data-label="format"></select>
+          <div id="pips" aria-hidden="true"></div>
+          <p id="status" class="soft small" role="status"></p>
+          <button id="begin" class="main" data-text="begin" hidden></button>
+        </div>
+        <div class="wins" id="wins-1">
+          <strong></strong>
+          <div>
+            <button data-step="-1" data-team="1">−1</button>
+            <button data-step="1" data-team="1">+1</button>
+          </div>
+        </div>
+        <div class="team" id="team-1">
+          <span class="logo"></span>
+          <div class="who">
+            <h2></h2>
+            <p class="soft small"></p>
+          </div>
+        </div>
+      </section>
+
+      <div id="questions" aria-live="polite"></div>
+
+      <div class="columns">
+        <section class="card">
+          <div class="row">
+            <h2 data-text="matches"></h2>
+            <div class="buttons">
+              <button id="edit" data-text="edit"></button>
+              <button data-new data-text="newSeries"></button>
+            </div>
+          </div>
+          <ol id="rows"></ol>
+          <p id="no-rows" class="soft"></p>
+          <div><button id="stop" data-text="stop" hidden></button></div>
+        </section>
+        <section class="card">
+          <h2 data-text="waitingScreen"></h2>
+          <div class="fields">
+            <span id="resume-label" class="soft" data-text="resumeIn"></span>
+            <div id="countdown" class="buttons">
+              <input id="minutes" value="5:00" inputmode="numeric" aria-labelledby="resume-label" />
+              <strong id="remaining" hidden></strong>
+              <button id="launch" class="main" data-text="launch"></button>
+              <button id="more" data-text="more" hidden></button>
+            </div>
+            <label for="next" class="soft" data-text="next"></label>
+            <input id="next" maxlength="100" />
+            <label for="between" class="soft" data-text="between"></label>
+            <select id="between">
+              <option value="numbers" data-text="betweenNumbers"></option>
+              <option value="countdown" data-text="betweenCountdown"></option>
+            </select>
+          </div>
+          <p id="no-editor" class="soft small" data-text="noEditor" hidden></p>
+        </section>
+      </div>
+    </main>
+
+    <p id="problem" role="alert"></p>
+
+    <dialog id="setup" aria-labelledby="setup-title">
+      <form id="form" method="dialog">
+        <h2 id="setup-title"></h2>
+        <div class="pair">
+          <label><span data-text="event"></span><input name="event" maxlength="100" /></label>
+          <label><span data-text="stage"></span><input name="stage" maxlength="100" /></label>
+        </div>
+        <div class="pair">
+          <fieldset data-team="0"></fieldset>
+          <fieldset data-team="1"></fieldset>
+        </div>
+        <template id="team-fields">
+          <legend></legend>
+          <label><span data-text="name"></span><input class="name" list="known" maxlength="60" required /></label>
+          <div class="logo-field">
+            <span class="logo"></span>
+            <label class="button"><span data-text="logo"></span><input class="file" type="file" accept="image/*" /></label>
+            <button type="button" class="no-logo" data-text="noLogo"></button>
+          </div>
+          <label><span data-text="players"></span><textarea class="players" rows="4"></textarea></label>
+          <div class="buttons present" hidden>
+            <button type="button" data-side="0" data-text="takeBlue"></button>
+            <button type="button" data-side="1" data-text="takeOrange"></button>
+          </div>
+        </template>
+        <datalist id="known"></datalist>
+        <p class="soft small" data-text="playersNote"></p>
+        <label class="short"><span data-text="format"></span><select name="firstTo"></select></label>
+        <div class="buttons end">
+          <button type="button" id="cancel" data-text="cancel"></button>
+          <button type="submit" class="main" id="save"></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
