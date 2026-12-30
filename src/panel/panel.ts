@@ -41,6 +41,7 @@ function setValue(field: HTMLInputElement | HTMLSelectElement, value: string): v
 function draw(): void {
   find("#empty").hidden = series !== null;
   find("#content").hidden = series === null;
+  find("#board").hidden = series === null;
   find("#event").textContent = series?.event || text.title;
   find("#stage").textContent = series?.stage ?? "";
   setup.update(desk.knownTeams, desk.present);

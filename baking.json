@@ -1,7 +1,7 @@
 {
   "id": "baking.tournament",
   "name": "Tournament",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "api": 2,
   "description": "Counts the matches of a series between two teams, and shares the score with the overlays.",
   "author": "Quillianne",
