@@ -1,0 +1,573 @@
+{
+  "name": "baking.tournament",
+  "version": "1.0",
+  "description": "The series under way between two teams. Teams keep their order from the first match to the last, whatever their side in each match.",
+  "data": {
+    "series": {
+      "description": "Null when no series is prepared. Changes when a match begins or ends, and when the user changes something.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "id",
+        "event",
+        "stage",
+        "firstTo",
+        "status",
+        "winner",
+        "matchPoint",
+        "teams",
+        "matches",
+        "totals",
+        "next",
+        "betweenMatches"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string",
+          "description": "Name of the event. Can be empty, like `stage`."
+        },
+        "stage": {
+          "type": "string",
+          "description": "Such as `Semi-final`."
+        },
+        "firstTo": {
+          "type": "integer",
+          "description": "Wins that a team needs. At most `2 * firstTo - 1` matches count."
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "waiting",
+            "playing",
+            "over"
+          ],
+          "description": "Prepared but not begun, waiting for a match, during a match and its final screen, or won."
+        },
+        "winner": {
+          "enum": [
+            0,
+            1,
+            null
+          ],
+          "description": "Place in `teams` of the one that won the series."
+        },
+        "matchPoint": {
+          "type": "array",
+          "items": {
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "description": "Places of the teams that win the series with one more win. Both in a last match, none when the series is over."
+        },
+        "teams": {
+          "type": "array",
+          "description": "Always two. The first one is shown on the left when no match says otherwise.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "logo",
+              "players",
+              "wins",
+              "side"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "logo": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "A picture as a `data:` address, 256 pixels at most."
+              },
+              "players": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names of the known players."
+              },
+              "wins": {
+                "type": "integer"
+              },
+              "side": {
+                "enum": [
+                  0,
+                  1,
+                  null
+                ],
+                "description": "Side in the match under way, or else in the last one: 0 for blue, 1 for orange. Null while unknown."
+              }
+            }
+          }
+        },
+        "matches": {
+          "type": "array",
+          "description": "Those that count, in order, wins added by hand included.",
+          "items": {
+            "type": "object",
+            "required": [
+              "key",
+              "number",
+              "winner",
+              "score",
+              "numbers"
+            ],
+            "properties": {
+              "key": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "As given by BakingCore. Null for a win added by hand."
+              },
+              "number": {
+                "type": "integer",
+                "description": "From 1."
+              },
+              "winner": {
+                "enum": [
+                  0,
+                  1
+                ]
+              },
+              "score": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "description": "Goals of the first team, then of the second. Null for a win added by hand."
+              },
+              "numbers": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/numbers"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "totals": {
+          "$ref": "#/$defs/numbers",
+          "description": "Of all the matches that count."
+        },
+        "next": {
+          "type": "string",
+          "description": "The match after this series, as the user wrote it. Can be empty."
+        },
+        "betweenMatches": {
+          "enum": [
+            "numbers",
+            "countdown"
+          ],
+          "description": "What the user wants on the waiting screen between two matches: the numbers of the last one, or only the countdown."
+        }
+      },
+      "$defs": {
+        "numbers": {
+          "type": "object",
+          "required": [
+            "teams",
+            "players"
+          ],
+          "properties": {
+            "teams": {
+              "type": "array",
+              "description": "In the order of the teams of the series.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "goals",
+                  "shots",
+                  "saves",
+                  "assists",
+                  "demos",
+                  "boostUsed",
+                  "possession"
+                ],
+                "properties": {
+                  "goals": {
+                    "type": "integer"
+                  },
+                  "shots": {
+                    "type": "integer"
+                  },
+                  "saves": {
+                    "type": "integer"
+                  },
+                  "assists": {
+                    "type": "integer"
+                  },
+                  "demos": {
+                    "type": "integer"
+                  },
+                  "boostUsed": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Null when it is not known for the whole team, such as without the Replays plugin."
+                  },
+                  "possession": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "An estimate, from 0 to 1. Null when not known."
+                  }
+                }
+              }
+            },
+            "players": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "team",
+                  "matches",
+                  "score",
+                  "goals",
+                  "assists",
+                  "saves",
+                  "shots",
+                  "demos",
+                  "boostUsed",
+                  "averageSpeed"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "team": {
+                    "enum": [
+                      0,
+                      1
+                    ],
+                    "description": "Place in the teams of the series."
+                  },
+                  "matches": {
+                    "type": "integer",
+                    "description": "Matches played."
+                  },
+                  "score": {
+                    "type": "integer"
+                  },
+                  "goals": {
+                    "type": "integer"
+                  },
+                  "assists": {
+                    "type": "integer"
+                  },
+                  "saves": {
+                    "type": "integer"
+                  },
+                  "shots": {
+                    "type": "integer"
+                  },
+                  "demos": {
+                    "type": "integer"
+                  },
+                  "boostUsed": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "averageSpeed": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "In km/h."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "desk": {
+      "description": "What the page of the plugin shows besides the series. Other plugins have no use for it.",
+      "type": "object"
+    },
+    "keys": {
+      "description": "How the keys of this plugin look on a Stream Deck, by name. The contract `baking.stream-deck` explains it.",
+      "type": "object"
+    }
+  },
+  "functions": {
+    "prepare": {
+      "description": "Prepares a new series, in place of the one before.",
+      "input": {
+        "type": "object",
+        "required": [
+          "event",
+          "stage",
+          "firstTo",
+          "next",
+          "betweenMatches",
+          "teams"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "stage": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "firstTo": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "next": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "betweenMatches": {
+            "enum": [
+              "numbers",
+              "countdown"
+            ]
+          },
+          "teams": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "logo",
+                "players"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "logo": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 700000,
+                  "pattern": "^data:image/(png|jpeg|webp);base64,"
+                },
+                "players": {
+                  "type": "array",
+                  "maxItems": 20,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "change": {
+      "description": "Changes the series and keeps its matches.",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "stage": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "firstTo": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "next": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "betweenMatches": {
+            "enum": [
+              "numbers",
+              "countdown"
+            ]
+          },
+          "teams": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "logo",
+                "players"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "logo": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 700000,
+                  "pattern": "^data:image/(png|jpeg|webp);base64,"
+                },
+                "players": {
+                  "type": "array",
+                  "maxItems": 20,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "begin": {
+      "description": "Begins the series, or goes on with it. A match between the two teams also begins it."
+    },
+    "stop": {
+      "description": "Puts the series aside: matches no longer count until `begin`."
+    },
+    "addWin": {
+      "description": "Adds a win by hand, such as for a forfeit.",
+      "input": {
+        "type": "object",
+        "required": [
+          "team"
+        ],
+        "properties": {
+          "team": {
+            "enum": [
+              0,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "removeWin": {
+      "description": "Takes back the last win of a team. A match that was counted stays in the list, and can count again.",
+      "input": {
+        "type": "object",
+        "required": [
+          "team"
+        ],
+        "properties": {
+          "team": {
+            "enum": [
+              0,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "answer": {
+      "description": "Tells which team plays in blue in a match, or null when this match is not part of the series.",
+      "input": {
+        "type": "object",
+        "required": [
+          "key",
+          "blue"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "blue": {
+            "enum": [
+              0,
+              1,
+              null
+            ]
+          }
+        }
+      }
+    },
+    "countAgain": {
+      "description": "Counts a match that was left out.",
+      "input": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "team": {
+      "description": "A team of an earlier series, by its name. Null when there is none.",
+      "input": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "output": {
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "pressKey": {
+      "description": "Presses a key of the Stream Deck.",
+      "input": {
+        "type": "object",
+        "required": [
+          "key"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

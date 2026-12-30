@@ -1,0 +1,87 @@
+{
+  "id": "baking.tournament",
+  "name": "Tournament",
+  "version": "0.1.0",
+  "api": 1,
+  "description": "Counts the matches of a series between two teams, and shares the score with the overlays.",
+  "author": "Quillianne",
+  "license": "GPL-3.0-or-later",
+  "logic": {
+    "node": "dist/main.js"
+  },
+  "web": "dist/web",
+  "pages": {
+    "series": {
+      "kind": "panel",
+      "title": {
+        "en": "Tournament",
+        "fr": "Tournoi"
+      },
+      "file": "index.html"
+    }
+  },
+  "provides": [
+    "contracts/tournament.json"
+  ],
+  "uses": {
+    "baking.scenes": {
+      "version": "1.4",
+      "optional": true
+    },
+    "baking.replays": {
+      "version": "1.1",
+      "optional": true
+    }
+  },
+  "extends": [
+    {
+      "point": "baking.stream-deck@1/keys",
+      "entry": {
+        "group": {
+          "en": "Series",
+          "fr": "Série"
+        },
+        "state": "baking.tournament@1/keys",
+        "press": "baking.tournament@1/pressKey",
+        "keys": [
+          {
+            "id": "score",
+            "title": {
+              "en": "Score of the series",
+              "fr": "Score de la série"
+            },
+            "displayOnly": true
+          },
+          {
+            "id": "addFirst",
+            "title": {
+              "en": "+1 for the first team",
+              "fr": "+1 pour la première équipe"
+            }
+          },
+          {
+            "id": "removeFirst",
+            "title": {
+              "en": "-1 for the first team",
+              "fr": "-1 pour la première équipe"
+            }
+          },
+          {
+            "id": "addSecond",
+            "title": {
+              "en": "+1 for the second team",
+              "fr": "+1 pour la deuxième équipe"
+            }
+          },
+          {
+            "id": "removeSecond",
+            "title": {
+              "en": "-1 for the second team",
+              "fr": "-1 pour la deuxième équipe"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
