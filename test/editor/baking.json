@@ -2,7 +2,7 @@
   "id": "test.editor",
   "name": "Test editor",
   "version": "0.1.0",
-  "api": 1,
+  "api": 2,
   "description": "Stands in for the overlay editor and the Replays plugin.",
   "author": "Quillianne",
   "license": "GPL-3.0-or-later",
