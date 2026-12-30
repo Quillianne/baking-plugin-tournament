@@ -1,0 +1,6 @@
+{
+  "view": "spectator",
+  "teamSize": 2,
+  "matchSeconds": 20,
+  "steps": [{ "at": 8, "do": "goal", "team": 0 }]
+}

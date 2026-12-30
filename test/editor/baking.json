@@ -1,0 +1,12 @@
+{
+  "id": "test.editor",
+  "name": "Test editor",
+  "version": "0.1.0",
+  "api": 1,
+  "description": "Stands in for the overlay editor and the Replays plugin.",
+  "author": "Quillianne",
+  "license": "GPL-3.0-or-later",
+  "logic": { "node": "main.js" },
+  "provides": ["scenes.json", "replays.json"],
+  "files": ["package.json"]
+}

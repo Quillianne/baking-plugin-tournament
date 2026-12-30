@@ -1,0 +1,6 @@
+{
+  "name": "baking.replays",
+  "version": "1.1",
+  "description": "The part of the Replays plugin that this plugin uses.",
+  "data": { "figures": { "type": ["object", "null"] } }
+}

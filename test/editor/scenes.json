@@ -1,0 +1,11 @@
+{
+  "name": "baking.scenes",
+  "version": "1.4",
+  "description": "The part of the overlay editor that this plugin uses.",
+  "data": { "screen": { "type": "object", "required": ["mode", "asked", "until"] } },
+  "functions": {
+    "chooseScreen": { "input": { "type": "object", "required": ["screen"] } },
+    "showScreen": { "input": { "type": "object", "required": ["screen"] } },
+    "setCountdown": { "input": { "type": "object", "required": ["until"] } }
+  }
+}
